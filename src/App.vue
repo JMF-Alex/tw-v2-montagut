@@ -8,6 +8,7 @@ import DifficultySelect from './components/DifficultySelect.vue'
 import BaseModal from './components/BaseModal.vue'
 import RecipeDetail from './components/RecipeDetail.vue'
 import FavoriteButton from './components/FavoriteButton.vue'
+import ShoppingList from './components/ShoppingList.vue'
 import { useFavorites } from './composables/useFavorites'
 
 const recipes = ref(recipesData)
@@ -17,10 +18,15 @@ const selectedCategory = ref('')
 const selectedDifficulty = ref('')
 const { favoriteIds, isFavorite, toggleFavorite } = useFavorites()
 const showOnlyFavorites = ref(false)
+const isShoppingListOpen = ref(false)
 
 const difficulties = ['Easy', 'Medium', 'Hard']
 
 const categories = computed(() => [...new Set(recipes.value.map((recipe) => recipe.category))])
+
+const favoriteRecipes = computed(() =>
+  recipes.value.filter((recipe) => favoriteIds.value.includes(recipe.id)),
+)
 
 const filteredRecipes = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
@@ -64,10 +70,20 @@ function selectRecipe(recipe) {
       </div>
       <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <CategoryChips v-model="selectedCategory" :categories="categories" />
-        <label class="flex cursor-pointer items-center gap-2 text-sm font-medium">
-          <input v-model="showOnlyFavorites" type="checkbox" class="h-4 w-4 accent-amber-500" />
-          Only favorites ({{ favoriteIds.length }})
-        </label>
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="flex cursor-pointer items-center gap-2 text-sm font-medium">
+            <input v-model="showOnlyFavorites" type="checkbox" class="h-4 w-4 accent-amber-500" />
+            Only favorites ({{ favoriteIds.length }})
+          </label>
+          <button
+            type="button"
+            class="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
+            :disabled="!favoriteRecipes.length"
+            @click="isShoppingListOpen = true"
+          >
+            Shopping list
+          </button>
+        </div>
       </div>
       <p class="mb-4 text-sm text-stone-500">
         {{ filteredRecipes.length }} of {{ recipes.length }} recipes
@@ -116,6 +132,10 @@ function selectRecipe(recipe) {
           </span>
         </div>
       </template>
+    </BaseModal>
+    <BaseModal v-model="isShoppingListOpen">
+      <template #header>Shopping list</template>
+      <ShoppingList :recipes="favoriteRecipes" />
     </BaseModal>
   </div>
 </template>
