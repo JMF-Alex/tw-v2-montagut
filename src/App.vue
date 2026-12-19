@@ -5,6 +5,7 @@ import RecipeCard from './components/RecipeCard.vue'
 import SearchBar from './components/SearchBar.vue'
 import CategoryChips from './components/CategoryChips.vue'
 import DifficultySelect from './components/DifficultySelect.vue'
+import BaseModal from './components/BaseModal.vue'
 
 const recipes = ref(recipesData)
 const selectedRecipe = ref(null)
@@ -28,6 +29,13 @@ const filteredRecipes = computed(() => {
       !selectedDifficulty.value || recipe.difficulty === selectedDifficulty.value
     return matchesQuery && matchesCategory && matchesDifficulty
   })
+})
+
+const isModalOpen = computed({
+  get: () => selectedRecipe.value !== null,
+  set: (value) => {
+    if (!value) selectedRecipe.value = null
+  },
 })
 
 function selectRecipe(recipe) {
@@ -61,5 +69,9 @@ function selectRecipe(recipe) {
         />
       </div>
     </main>
+    <BaseModal v-model="isModalOpen">
+      <template #header>{{ selectedRecipe?.name }}</template>
+      <p>{{ selectedRecipe?.category }}</p>
+    </BaseModal>
   </div>
 </template>
