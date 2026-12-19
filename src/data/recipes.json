@@ -1,0 +1,268 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Lasagne",
+    "image": "/images/recipes/lasagne.jpg",
+    "category": "Pasta",
+    "time": 90,
+    "difficulty": "Hard",
+    "servings": 4,
+    "ingredients": [
+      { "name": "lasagne sheets", "quantity": 250, "unit": "g" },
+      { "name": "minced beef", "quantity": 500, "unit": "g" },
+      { "name": "tomato sauce", "quantity": 400, "unit": "ml" },
+      { "name": "onion", "quantity": 1, "unit": "" },
+      { "name": "bechamel sauce", "quantity": 500, "unit": "ml" },
+      { "name": "mozzarella", "quantity": 200, "unit": "g" }
+    ],
+    "steps": [
+      "Fry the chopped onion and the minced beef until browned.",
+      "Add the tomato sauce and simmer for 20 minutes.",
+      "Layer lasagne sheets, meat sauce and bechamel in a baking dish.",
+      "Top with mozzarella and bake at 180 C for 40 minutes."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Spaghetti Bolognese",
+    "image": "/images/recipes/bolognese.jpg",
+    "category": "Pasta",
+    "time": 45,
+    "difficulty": "Medium",
+    "servings": 4,
+    "ingredients": [
+      { "name": "spaghetti", "quantity": 400, "unit": "g" },
+      { "name": "minced beef", "quantity": 400, "unit": "g" },
+      { "name": "crushed tomatoes", "quantity": 400, "unit": "g" },
+      { "name": "carrot", "quantity": 1, "unit": "" },
+      { "name": "garlic cloves", "quantity": 2, "unit": "" },
+      { "name": "olive oil", "quantity": 2, "unit": "tbsp" }
+    ],
+    "steps": [
+      "Sauté the diced carrot and garlic in olive oil.",
+      "Add the minced beef and cook until browned.",
+      "Pour in the crushed tomatoes and simmer for 25 minutes.",
+      "Boil the spaghetti and serve it topped with the sauce."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Chicken Alfredo Primavera",
+    "image": "/images/recipes/alfredo.jpg",
+    "category": "Pasta",
+    "time": 35,
+    "difficulty": "Easy",
+    "servings": 2,
+    "ingredients": [
+      { "name": "fettuccine", "quantity": 200, "unit": "g" },
+      { "name": "chicken breast", "quantity": 300, "unit": "g" },
+      { "name": "cream", "quantity": 200, "unit": "ml" },
+      { "name": "parmesan", "quantity": 50, "unit": "g" },
+      { "name": "broccoli", "quantity": 150, "unit": "g" }
+    ],
+    "steps": [
+      "Cook the fettuccine in salted water.",
+      "Pan-fry the sliced chicken until golden.",
+      "Add the broccoli and the cream and let it thicken.",
+      "Stir in the pasta and the parmesan, then serve."
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Spicy Arrabiata Penne",
+    "image": "/images/recipes/arrabiata.jpg",
+    "category": "Vegetarian",
+    "time": 25,
+    "difficulty": "Easy",
+    "servings": 2,
+    "ingredients": [
+      { "name": "penne", "quantity": 250, "unit": "g" },
+      { "name": "crushed tomatoes", "quantity": 300, "unit": "g" },
+      { "name": "garlic cloves", "quantity": 3, "unit": "" },
+      { "name": "chilli flakes", "quantity": 1, "unit": "tsp" },
+      { "name": "olive oil", "quantity": 3, "unit": "tbsp" }
+    ],
+    "steps": [
+      "Gently fry the garlic and chilli flakes in olive oil.",
+      "Add the tomatoes and simmer for 15 minutes.",
+      "Cook the penne until al dente.",
+      "Toss the pasta with the sauce and serve hot."
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Vegetarian Casserole",
+    "image": "/images/recipes/casserole.jpg",
+    "category": "Vegetarian",
+    "time": 60,
+    "difficulty": "Medium",
+    "servings": 4,
+    "ingredients": [
+      { "name": "potatoes", "quantity": 500, "unit": "g" },
+      { "name": "carrots", "quantity": 3, "unit": "" },
+      { "name": "chickpeas", "quantity": 400, "unit": "g" },
+      { "name": "vegetable stock", "quantity": 500, "unit": "ml" },
+      { "name": "onion", "quantity": 1, "unit": "" }
+    ],
+    "steps": [
+      "Chop the potatoes, carrots and onion.",
+      "Place everything in a casserole dish with the chickpeas.",
+      "Pour over the vegetable stock.",
+      "Bake covered at 190 C for 45 minutes."
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Chicken Handi",
+    "image": "/images/recipes/chicken-handi.jpg",
+    "category": "Meat",
+    "time": 50,
+    "difficulty": "Medium",
+    "servings": 4,
+    "ingredients": [
+      { "name": "chicken thighs", "quantity": 800, "unit": "g" },
+      { "name": "yogurt", "quantity": 150, "unit": "g" },
+      { "name": "tomatoes", "quantity": 3, "unit": "" },
+      { "name": "onion", "quantity": 2, "unit": "" },
+      { "name": "garam masala", "quantity": 2, "unit": "tsp" }
+    ],
+    "steps": [
+      "Marinate the chicken in yogurt and garam masala.",
+      "Fry the onions until soft and golden.",
+      "Add the tomatoes and the chicken.",
+      "Cook covered over low heat for 30 minutes."
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Beef and Mustard Pie",
+    "image": "/images/recipes/beef-pie.jpg",
+    "category": "Meat",
+    "time": 120,
+    "difficulty": "Hard",
+    "servings": 6,
+    "ingredients": [
+      { "name": "diced beef", "quantity": 900, "unit": "g" },
+      { "name": "puff pastry", "quantity": 320, "unit": "g" },
+      { "name": "mustard", "quantity": 2, "unit": "tbsp" },
+      { "name": "beef stock", "quantity": 400, "unit": "ml" },
+      { "name": "onion", "quantity": 2, "unit": "" }
+    ],
+    "steps": [
+      "Brown the beef and the onions in a large pot.",
+      "Add the mustard and the stock and simmer for 90 minutes.",
+      "Pour the filling into a dish and cover it with pastry.",
+      "Bake at 200 C until golden."
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Tuna Nicoise",
+    "image": "/images/recipes/tuna-nicoise.jpg",
+    "category": "Seafood",
+    "time": 30,
+    "difficulty": "Easy",
+    "servings": 2,
+    "ingredients": [
+      { "name": "tuna steak", "quantity": 300, "unit": "g" },
+      { "name": "green beans", "quantity": 150, "unit": "g" },
+      { "name": "eggs", "quantity": 2, "unit": "" },
+      { "name": "baby potatoes", "quantity": 200, "unit": "g" },
+      { "name": "black olives", "quantity": 50, "unit": "g" }
+    ],
+    "steps": [
+      "Boil the potatoes, green beans and eggs.",
+      "Sear the tuna for 2 minutes on each side.",
+      "Arrange everything on a plate with the olives.",
+      "Dress with olive oil and lemon juice."
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Salmon Prawn Risotto",
+    "image": "/images/recipes/risotto.jpg",
+    "category": "Seafood",
+    "time": 40,
+    "difficulty": "Hard",
+    "servings": 4,
+    "ingredients": [
+      { "name": "arborio rice", "quantity": 300, "unit": "g" },
+      { "name": "salmon fillet", "quantity": 250, "unit": "g" },
+      { "name": "prawns", "quantity": 200, "unit": "g" },
+      { "name": "fish stock", "quantity": 900, "unit": "ml" },
+      { "name": "white wine", "quantity": 100, "unit": "ml" }
+    ],
+    "steps": [
+      "Toast the rice in a little butter and add the wine.",
+      "Add the hot stock a ladle at a time, stirring constantly.",
+      "Fold in the salmon and the prawns for the last 5 minutes.",
+      "Rest for 2 minutes and serve."
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Fluffy Pancakes",
+    "image": "/images/recipes/pancakes.jpg",
+    "category": "Dessert",
+    "time": 20,
+    "difficulty": "Easy",
+    "servings": 4,
+    "ingredients": [
+      { "name": "flour", "quantity": 200, "unit": "g" },
+      { "name": "milk", "quantity": 300, "unit": "ml" },
+      { "name": "eggs", "quantity": 2, "unit": "" },
+      { "name": "sugar", "quantity": 2, "unit": "tbsp" },
+      { "name": "baking powder", "quantity": 2, "unit": "tsp" }
+    ],
+    "steps": [
+      "Whisk the flour, sugar and baking powder together.",
+      "Add the milk and the eggs and mix into a smooth batter.",
+      "Pour small rounds of batter onto a hot pan.",
+      "Flip when bubbles appear and cook until golden."
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Apple Frangipan Tart",
+    "image": "/images/recipes/frangipan.jpg",
+    "category": "Dessert",
+    "time": 80,
+    "difficulty": "Hard",
+    "servings": 8,
+    "ingredients": [
+      { "name": "shortcrust pastry", "quantity": 250, "unit": "g" },
+      { "name": "ground almonds", "quantity": 125, "unit": "g" },
+      { "name": "butter", "quantity": 125, "unit": "g" },
+      { "name": "apples", "quantity": 3, "unit": "" },
+      { "name": "eggs", "quantity": 2, "unit": "" }
+    ],
+    "steps": [
+      "Line a tart tin with the pastry and blind bake it.",
+      "Beat the butter, almonds and eggs into a frangipane.",
+      "Spread it in the case and arrange the sliced apples on top.",
+      "Bake at 180 C for 35 minutes."
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Chocolate Gateau",
+    "image": "/images/recipes/gateau.jpg",
+    "category": "Dessert",
+    "time": 75,
+    "difficulty": "Medium",
+    "servings": 8,
+    "ingredients": [
+      { "name": "dark chocolate", "quantity": 200, "unit": "g" },
+      { "name": "butter", "quantity": 150, "unit": "g" },
+      { "name": "sugar", "quantity": 150, "unit": "g" },
+      { "name": "eggs", "quantity": 4, "unit": "" },
+      { "name": "flour", "quantity": 100, "unit": "g" }
+    ],
+    "steps": [
+      "Melt the chocolate with the butter.",
+      "Whisk the eggs with the sugar until pale.",
+      "Fold in the chocolate mixture and the flour.",
+      "Bake at 170 C for 40 minutes and let it cool before serving."
+    ]
+  }
+]
