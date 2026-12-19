@@ -3,19 +3,31 @@ import { computed, ref } from 'vue'
 import recipesData from './data/recipes.json'
 import RecipeCard from './components/RecipeCard.vue'
 import SearchBar from './components/SearchBar.vue'
+import CategoryChips from './components/CategoryChips.vue'
+import DifficultySelect from './components/DifficultySelect.vue'
 
 const recipes = ref(recipesData)
 const selectedRecipe = ref(null)
 const searchQuery = ref('')
+const selectedCategory = ref('')
+const selectedDifficulty = ref('')
+
+const difficulties = ['Easy', 'Medium', 'Hard']
+
+const categories = computed(() => [...new Set(recipes.value.map((recipe) => recipe.category))])
 
 const filteredRecipes = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
-  if (!query) return recipes.value
-  return recipes.value.filter(
-    (recipe) =>
+  return recipes.value.filter((recipe) => {
+    const matchesQuery =
+      !query ||
       recipe.name.toLowerCase().includes(query) ||
-      recipe.ingredients.some((ingredient) => ingredient.name.toLowerCase().includes(query)),
-  )
+      recipe.ingredients.some((ingredient) => ingredient.name.toLowerCase().includes(query))
+    const matchesCategory = !selectedCategory.value || recipe.category === selectedCategory.value
+    const matchesDifficulty =
+      !selectedDifficulty.value || recipe.difficulty === selectedDifficulty.value
+    return matchesQuery && matchesCategory && matchesDifficulty
+  })
 })
 
 function selectRecipe(recipe) {
@@ -32,9 +44,13 @@ function selectRecipe(recipe) {
       </div>
     </header>
     <main class="mx-auto max-w-6xl px-4 py-8">
-      <SearchBar v-model="searchQuery" class="mb-6" />
+      <div class="mb-4 flex flex-col gap-4 sm:flex-row">
+        <SearchBar v-model="searchQuery" class="flex-1" />
+        <DifficultySelect v-model="selectedDifficulty" :difficulties="difficulties" />
+      </div>
+      <CategoryChips v-model="selectedCategory" :categories="categories" class="mb-6" />
       <p v-if="!filteredRecipes.length" class="py-12 text-center text-stone-500">
-        No recipes match your search.
+        No recipes match your filters.
       </p>
       <div v-else class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <RecipeCard
