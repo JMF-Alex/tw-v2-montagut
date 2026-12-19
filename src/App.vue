@@ -8,13 +8,14 @@ import DifficultySelect from './components/DifficultySelect.vue'
 import BaseModal from './components/BaseModal.vue'
 import RecipeDetail from './components/RecipeDetail.vue'
 import FavoriteButton from './components/FavoriteButton.vue'
+import { useFavorites } from './composables/useFavorites'
 
 const recipes = ref(recipesData)
 const selectedRecipe = ref(null)
 const searchQuery = ref('')
 const selectedCategory = ref('')
 const selectedDifficulty = ref('')
-const favoriteIds = ref([])
+const { favoriteIds, isFavorite, toggleFavorite } = useFavorites()
 const showOnlyFavorites = ref(false)
 
 const difficulties = ['Easy', 'Medium', 'Hard']
@@ -42,16 +43,6 @@ const isModalOpen = computed({
     if (!value) selectedRecipe.value = null
   },
 })
-
-function isFavorite(id) {
-  return favoriteIds.value.includes(id)
-}
-
-function toggleFavorite(id) {
-  favoriteIds.value = isFavorite(id)
-    ? favoriteIds.value.filter((favoriteId) => favoriteId !== id)
-    : [...favoriteIds.value, id]
-}
 
 function selectRecipe(recipe) {
   selectedRecipe.value = recipe
