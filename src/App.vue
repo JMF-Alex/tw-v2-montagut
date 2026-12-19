@@ -6,6 +6,7 @@ import SearchBar from './components/SearchBar.vue'
 import CategoryChips from './components/CategoryChips.vue'
 import DifficultySelect from './components/DifficultySelect.vue'
 import BaseModal from './components/BaseModal.vue'
+import RecipeDetail from './components/RecipeDetail.vue'
 
 const recipes = ref(recipesData)
 const selectedRecipe = ref(null)
@@ -71,7 +72,7 @@ function selectRecipe(recipe) {
     </main>
     <BaseModal v-model="isModalOpen">
       <template #header>{{ selectedRecipe?.name }}</template>
-      <p>{{ selectedRecipe?.category }}</p>
+      <RecipeDetail v-if="selectedRecipe" :recipe="selectedRecipe" />
     </BaseModal>
   </div>
 </template>
