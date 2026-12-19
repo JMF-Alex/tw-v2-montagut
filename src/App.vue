@@ -7,12 +7,15 @@ import CategoryChips from './components/CategoryChips.vue'
 import DifficultySelect from './components/DifficultySelect.vue'
 import BaseModal from './components/BaseModal.vue'
 import RecipeDetail from './components/RecipeDetail.vue'
+import FavoriteButton from './components/FavoriteButton.vue'
 
 const recipes = ref(recipesData)
 const selectedRecipe = ref(null)
 const searchQuery = ref('')
 const selectedCategory = ref('')
 const selectedDifficulty = ref('')
+const favoriteIds = ref([])
+const showOnlyFavorites = ref(false)
 
 const difficulties = ['Easy', 'Medium', 'Hard']
 
@@ -28,7 +31,8 @@ const filteredRecipes = computed(() => {
     const matchesCategory = !selectedCategory.value || recipe.category === selectedCategory.value
     const matchesDifficulty =
       !selectedDifficulty.value || recipe.difficulty === selectedDifficulty.value
-    return matchesQuery && matchesCategory && matchesDifficulty
+    const matchesFavorites = !showOnlyFavorites.value || favoriteIds.value.includes(recipe.id)
+    return matchesQuery && matchesCategory && matchesDifficulty && matchesFavorites
   })
 })
 
@@ -38,6 +42,16 @@ const isModalOpen = computed({
     if (!value) selectedRecipe.value = null
   },
 })
+
+function isFavorite(id) {
+  return favoriteIds.value.includes(id)
+}
+
+function toggleFavorite(id) {
+  favoriteIds.value = isFavorite(id)
+    ? favoriteIds.value.filter((favoriteId) => favoriteId !== id)
+    : [...favoriteIds.value, id]
+}
 
 function selectRecipe(recipe) {
   selectedRecipe.value = recipe
@@ -57,7 +71,13 @@ function selectRecipe(recipe) {
         <SearchBar v-model="searchQuery" class="flex-1" />
         <DifficultySelect v-model="selectedDifficulty" :difficulties="difficulties" />
       </div>
-      <CategoryChips v-model="selectedCategory" :categories="categories" class="mb-6" />
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <CategoryChips v-model="selectedCategory" :categories="categories" />
+        <label class="flex cursor-pointer items-center gap-2 text-sm font-medium">
+          <input v-model="showOnlyFavorites" type="checkbox" class="h-4 w-4 accent-amber-500" />
+          Only favorites ({{ favoriteIds.length }})
+        </label>
+      </div>
       <p v-if="!filteredRecipes.length" class="py-12 text-center text-stone-500">
         No recipes match your filters.
       </p>
@@ -66,13 +86,27 @@ function selectRecipe(recipe) {
           v-for="recipe in filteredRecipes"
           :key="recipe.id"
           :recipe="recipe"
+          :is-favorite="isFavorite(recipe.id)"
           @select="selectRecipe"
+          @toggle-favorite="toggleFavorite"
         />
       </div>
     </main>
     <BaseModal v-model="isModalOpen">
       <template #header>{{ selectedRecipe?.name }}</template>
       <RecipeDetail v-if="selectedRecipe" :recipe="selectedRecipe" />
+      <template v-if="selectedRecipe" #footer>
+        <div class="flex items-center gap-3">
+          <FavoriteButton
+            :active="isFavorite(selectedRecipe.id)"
+            class="border border-stone-200"
+            @toggle="toggleFavorite(selectedRecipe.id)"
+          />
+          <span class="text-sm text-stone-500">
+            {{ isFavorite(selectedRecipe.id) ? 'Saved in your favorites' : 'Add to favorites' }}
+          </span>
+        </div>
+      </template>
     </BaseModal>
   </div>
 </template>

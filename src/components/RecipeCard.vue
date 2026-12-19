@@ -1,11 +1,13 @@
 <script setup>
 import { computed } from 'vue'
+import FavoriteButton from './FavoriteButton.vue'
 
 const props = defineProps({
   recipe: { type: Object, required: true },
+  isFavorite: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['select'])
+const emit = defineEmits(['select', 'toggle-favorite'])
 
 const difficultyClasses = {
   Easy: 'bg-green-100 text-green-700',
@@ -21,7 +23,12 @@ const badgeClass = computed(() => difficultyClasses[props.recipe.difficulty])
     class="group flex cursor-pointer flex-col overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg"
     @click="emit('select', recipe)"
   >
-    <div class="aspect-4/3 overflow-hidden">
+    <div class="relative aspect-4/3 overflow-hidden">
+      <FavoriteButton
+        :active="isFavorite"
+        class="absolute top-3 right-3 z-10"
+        @toggle="emit('toggle-favorite', recipe.id)"
+      />
       <img
         :src="recipe.image"
         :alt="recipe.name"
