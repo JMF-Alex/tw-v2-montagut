@@ -61,12 +61,12 @@ function selectRecipe(recipe) {
 <template>
   <div class="min-h-screen bg-stone-50 text-stone-800">
     <header class="bg-amber-500 shadow">
-      <div class="mx-auto max-w-6xl px-4 py-6">
-        <h1 class="text-3xl font-bold text-white">Recipe Book</h1>
+      <div class="mx-auto max-w-6xl px-4 py-4 sm:py-6">
+        <h1 class="text-2xl font-bold text-white sm:text-3xl">Recipe Book</h1>
         <p class="text-amber-100">Find something delicious to cook today</p>
       </div>
     </header>
-    <main class="mx-auto max-w-6xl px-4 py-8">
+    <main class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
       <div class="mb-4 flex flex-col gap-4 sm:flex-row">
         <SearchBar v-model="searchQuery" class="flex-1" />
         <DifficultySelect v-model="selectedDifficulty" :difficulties="difficulties" />
@@ -78,10 +78,28 @@ function selectRecipe(recipe) {
           Only favorites ({{ favoriteIds.length }})
         </label>
       </div>
-      <p v-if="!filteredRecipes.length" class="py-12 text-center text-stone-500">
-        No recipes match your filters.
+      <p class="mb-4 text-sm text-stone-500">
+        {{ filteredRecipes.length }} of {{ recipes.length }} recipes
       </p>
-      <div v-else class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <Transition
+        enter-active-class="transition duration-300"
+        enter-from-class="opacity-0"
+        leave-active-class="transition duration-150"
+        leave-to-class="opacity-0"
+      >
+        <p v-if="!filteredRecipes.length" class="py-12 text-center text-stone-500">
+          No recipes match your filters.
+        </p>
+      </Transition>
+      <TransitionGroup
+        tag="div"
+        class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        enter-active-class="transition duration-300 ease-out"
+        enter-from-class="scale-95 opacity-0"
+        leave-active-class="transition duration-200 ease-in"
+        leave-to-class="scale-95 opacity-0"
+        move-class="transition duration-300"
+      >
         <RecipeCard
           v-for="recipe in filteredRecipes"
           :key="recipe.id"
@@ -90,7 +108,7 @@ function selectRecipe(recipe) {
           @select="selectRecipe"
           @toggle-favorite="toggleFavorite"
         />
-      </div>
+      </TransitionGroup>
     </main>
     <BaseModal v-model="isModalOpen">
       <template #header>{{ selectedRecipe?.name }}</template>
