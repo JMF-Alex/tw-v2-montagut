@@ -1,7 +1,37 @@
 <script setup>
-defineProps({
+import { computed, ref, watch } from 'vue'
+
+const props = defineProps({
   recipe: { type: Object, required: true },
 })
+
+const MIN_SERVINGS = 1
+const MAX_SERVINGS = 20
+
+const servings = ref(props.recipe.servings)
+
+watch(
+  () => props.recipe,
+  (recipe) => {
+    servings.value = recipe.servings
+  },
+)
+
+const scaledIngredients = computed(() =>
+  props.recipe.ingredients.map((ingredient) => ({
+    ...ingredient,
+    quantity: formatQuantity((ingredient.quantity * servings.value) / props.recipe.servings),
+  })),
+)
+
+function formatQuantity(value) {
+  return Number(value.toFixed(2))
+}
+
+function changeServings(amount) {
+  const next = servings.value + amount
+  if (next >= MIN_SERVINGS && next <= MAX_SERVINGS) servings.value = next
+}
 </script>
 
 <template>
@@ -23,10 +53,34 @@ defineProps({
       </span>
     </div>
     <section>
-      <h3 class="mb-3 text-lg font-semibold">Ingredients</h3>
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-lg font-semibold">Ingredients</h3>
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-stone-500">Servings</span>
+          <button
+            type="button"
+            class="h-8 w-8 rounded-full border border-stone-300 text-lg leading-none transition hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40"
+            :disabled="servings <= MIN_SERVINGS"
+            aria-label="Decrease servings"
+            @click="changeServings(-1)"
+          >
+            -
+          </button>
+          <span class="w-6 text-center font-semibold">{{ servings }}</span>
+          <button
+            type="button"
+            class="h-8 w-8 rounded-full border border-stone-300 text-lg leading-none transition hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40"
+            :disabled="servings >= MAX_SERVINGS"
+            aria-label="Increase servings"
+            @click="changeServings(1)"
+          >
+            +
+          </button>
+        </div>
+      </div>
       <ul class="grid gap-2 sm:grid-cols-2">
         <li
-          v-for="ingredient in recipe.ingredients"
+          v-for="ingredient in scaledIngredients"
           :key="ingredient.name"
           class="flex justify-between rounded-lg bg-stone-50 px-3 py-2"
         >
